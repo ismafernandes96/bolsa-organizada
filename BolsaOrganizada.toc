@@ -1,0 +1,18 @@
+## Interface: 120107, 16001
+## Title: Bolsa Organizada
+## Notes: Bolsa no estilo do Bagnon, com as categorias do BetterBags e botão de arrumar.
+## Author: Ismael Fernandes
+## X-License: GPL-3.0
+## Version: 1.6.1
+## SavedVariables: BolsaOrganizadaDB
+## IconTexture: Interface\Icons\INV_Misc_Bag_10
+## AddonCompartmentFunc: BolsaOrganizada_Alternar
+
+Nucleo.lua
+DadosMissoes.lua
+Categorias.lua
+DadosPesos.lua
+Comparar.lua
+Arrumar.lua
+Janela.lua
+Integracao.lua
