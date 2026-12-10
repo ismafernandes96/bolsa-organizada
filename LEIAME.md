@@ -1,4 +1,4 @@
-# Bolsa Organizada 1.6.1
+# Bolsa Organizada 1.7.0
 
 Bolsa no visual do Bagnon, com as categorias do BetterBags e um botão Arrumar que organiza por categoria.
 
@@ -19,15 +19,16 @@ Bolsa no visual do Bagnon, com as categorias do BetterBags e um botão Arrumar q
 - **Opções > Tamanho e itens por linha...**: painel com barras deslizantes (arraste, use a rodinha do mouse ou os botões - e +). Tamanho de 60% a 200%, de 6 a 24 itens por linha.
 
 ## Categorias
-- **Sets**: cada set do Gerenciador de Equipamentos tem o seu botão e a sua seção. A sigla do set aparece no canto do item.
-- **Equipamento**: armas e armaduras fora de set.
-- **Consumíveis**: comida, bebida, poções, pergaminhos, bandagens.
-- **Usáveis**: itens com efeito de usar que não são consumíveis (Pedra de Regresso, saco de dormir) e caixas/bolsinhas para abrir.
-- **Profissão**: materiais, reagentes, receitas, gemas, óleos.
+- **Sets**: cada set do Gerenciador de Equipamentos tem o seu botão e a sua seção; sigla do set no canto do item.
+- **Equipamento**: armas e armaduras fora de set. Equipamento "BoE" ainda não vinculado mostra **BoE** no canto (dá para vender no leilão).
+- **Consumíveis**: comida, bebida, poções, elixires, pergaminhos, bandagens, munição e reagentes de feitiço (Symbol of Kings, Ankh, Soul Shard...).
+- **Usáveis**: Pedra de Regresso, saco de dormir, montarias e mascotes ainda não aprendidos, caixas, baús, bolsinhas e peixes inchados para abrir.
+- **Profissão**: materiais, receitas, gemas, ferramentas (picareta, martelo de ferreiro, faca de esfolar, varetas rúnicas, varas de pesca) e tudo que alguma receita do Forever usa, mesmo quando o jogo diz outra coisa (ex.: Blue Power Crystal para Ferraria, escamas de dragão para Couraria, peixe cru para Culinária).
 - **Missão**: só o que uma missão **do teu diário** pede agora, ou um item que inicia uma missão que tu ainda não fez (com "!").
-- **Missão futura**: item de missão (tipo "Quest") guardado para uma missão que ainda não está no diário e não foi feita (ex.: peças de attunement).
+- **Missão futura**: item de missão guardado para uma missão que ainda não está no diário e não foi feita (ex.: peças de attunement).
+- **Fichas e entregas**: itens que só servem para entregar em missões repetíveis (reputação, buffs, trocas): Dark Iron Residue, Darkmoon (Evil Bat Eye, Soft Bushy Tail...), moedas de Zul'Gurub, Insignia of the Crusade, peças de tier da Naxxramas, Tarnished Undermine Real, caixas de Favor (Waylaid Crate).
 - **Chaves**.
-- **Outros**: o resto (inclusive itens que já foram de missão mas são comuns, como os Power Crystals).
+- **Outros**: o resto.
 - **Sobras de missão**: itens de missão cujas missões tu já entregou. Dá para jogar fora.
 - **Lixo**: itens cinza que valem dinheiro.
 
@@ -35,7 +36,8 @@ Os dados de qual missão pede cada item vêm do QuestieDB do Forever (4.035 iten
 
 ## Créditos e licença
 - Licença GPL-3.0 (veja LICENSE.md).
-- Dados de missões gerados do **QuestieDB** (Questie, GPL-3.0).
+- Dados de missões e de itens gerados do **QuestieDB** (Questie, GPL-3.0).
+- Materiais das 2.003 receitas do Forever, ferramentas, Reais e caixas de Favor: dados do **OneForAll** (GPL-3.0).
 - Pesos de atributos do **Geared Forever** 1.3.1 (fistedwaffles05, GPL-3.0), como o **OneForAll** (GPL-3.0) os publica; o método de comparação é o do Gear Value do OneForAll, reescrito.
 - Ideias de visual e de arrumação do **Bagnon** (Jaliborc e Tuller) e de categorias do **BetterBags** (Cidan); nenhum código deles foi copiado.
 
@@ -75,3 +77,8 @@ Os dados de qual missão pede cada item vêm do QuestieDB do Forever (4.035 iten
 
 ## Novidades da 1.6.1
 - Shift + clique para dividir monte: a janelinha de divisão abria escondida atrás da bolsa; agora aparece na frente.
+
+## Novidades da 1.7.0
+- Pente fino em todos os 23.978 itens do Forever (QuestieDB + receitas do OneForAll): ferramentas e varas de pesca vão para Profissão (não Equipamento), peixe cru e materiais que o jogo chama de "Diversos" ou "Missão" mas que alguma receita usa vão para Profissão, reagentes de feitiço vão para Consumíveis, montarias e mascotes para Usáveis.
+- Categoria nova **Fichas e entregas**.
+- Marca **BoE** em equipamento ainda não vinculado.

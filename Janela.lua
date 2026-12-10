@@ -183,6 +183,8 @@ function J.AtualizarBotao(b)
         SetItemButtonQuality(b, info.quality, info.hyperlink, false, info.isBound)
         SetItemButtonDesaturated(b, info.isLocked)
 
+        local _, _, _, _, _, classe, sub = C_Item.GetItemInfoInstant(info.itemID)
+        b.BO_classe, b.BO_sub = classe or 99, sub or 99
         b.BO_cat = BO.Classificar(bag, slot, info)
         b.BO_sets = BO.SetsDoItem(bag, slot)
         b.BO_setNome = BO.NomeDoSet(bag, slot)
@@ -191,12 +193,17 @@ function J.AtualizarBotao(b)
             local curtos = {}
             for i, nome in ipairs(b.BO_sets) do curtos[i] = nome:sub(1, 3) end
             b.BO_setTxt:SetText(table.concat(curtos, "+"))
+            b.BO_setTxt:SetTextColor(0.2, 1, 0.8)
+            b.BO_setTxt:Show()
+        elseif b.BO_cat == "equip" and not info.isBound
+            and select(14, C_Item.GetItemInfo(info.itemID)) == 2 then
+            -- equipamento "Bind on Equip" ainda não vinculado: dá para vender no leilão
+            b.BO_setTxt:SetText("BoE")
+            b.BO_setTxt:SetTextColor(1, 1, 1)
             b.BO_setTxt:Show()
         else
             b.BO_setTxt:Hide()
         end
-        local _, _, _, _, _, classe, sub = C_Item.GetItemInfoInstant(info.itemID)
-        b.BO_classe, b.BO_sub = classe or 99, sub or 99
         b.BO_qual = info.quality or 0
         b.BO_nome = string.lower((info.hyperlink and info.hyperlink:match("%[(.-)%]")) or "")
 

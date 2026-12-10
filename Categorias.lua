@@ -10,6 +10,7 @@ BO.Categorias = {
     { id = "reagente",   nome = "Profissão",       cor = { 1.00, 0.60, 0.20 } },
     { id = "missao",     nome = "Missão",          cor = { 1.00, 0.85, 0.10 } },
     { id = "futura",     nome = "Missão futura",   cor = { 0.85, 0.70, 0.35 } },
+    { id = "entrega",    nome = "Fichas e entregas", cor = { 0.90, 0.55, 0.95 } },
     { id = "chave",      nome = "Chaves",          cor = { 0.95, 0.95, 0.60 } },
     { id = "outros",     nome = "Outros",          cor = { 0.55, 0.75, 0.95 } },
     { id = "sobra",      nome = "Sobras de missão", cor = { 0.75, 0.45, 0.45 } },
@@ -165,27 +166,59 @@ function BO.SituacaoMissao(itemID, classe, nome, bag, slot)
 end
 
 -- Devolve o id da categoria do item (nil para slot vazio).
+-- Ordem pensada a partir do levantamento de todos os itens do Forever (DadosItens.lua):
+--  1 set do Gerenciador  2 missão do diário  3 lixo  4 item de missão (futura / sobra)
+--  5 equipamento (menos ferramentas de profissão e varas de pesca)  6 consumível (menos peixe/ingrediente cru)
+--  7 material de profissão (receitas, reagentes, classe Reagente usada em receita, ferramentas)
+--  8 fichas e entregas  9 chaves  10 usáveis (abrir, montaria, mascote, efeito de usar)  11 outros
+local function Bit(v, b) return v and (math.floor(v / b) % 2 == 1) end
+
 function BO.Classificar(bag, slot, info)
     if not info or not info.itemID then return nil end
     if BO.NomeDoSet(bag, slot) then return "set" end
 
     local id = info.itemID
-    local _, _, _, _, _, classe = C_Item.GetItemInfoInstant(id)
+    local _, _, _, _, _, classe, sub = C_Item.GetItemInfoInstant(id)
     local nome = info.hyperlink and info.hyperlink:match("%[(.-)%]")
     local missao = BO.SituacaoMissao(id, classe, nome and string.lower(nome), bag, slot)
     if missao == "ativa" then return "missao" end
     if info.quality == 0 and not info.hasNoValue then return "lixo" end
+
+    local P, F = BO.ItemProfissoes or {}, BO.ItemFerramenta or {}
+    local material = P[id] ~= nil
+    -- item de missão que também é material de receita (ex.: Dig Rat) fica em Profissão
+    if missao and material then return "reagente" end
     if missao == "futura" then return "futura" end
     if missao == "sobra" then return "sobra" end
 
-    if Eh(classe, "Weapon") or Eh(classe, "Armor") then return "equip" end
-    if Eh(classe, "Consumable") then return "consumivel" end
-    if Eh(classe, "Key") then return "chave" end
-    if Eh(classe, "Tradegoods") or Eh(classe, "Reagent") or Eh(classe, "Recipe") or Eh(classe, "Gem")
-        or Eh(classe, "ItemEnhancement") or Eh(classe, "Profession") then
+    if Eh(classe, "Weapon") or Eh(classe, "Armor") then
+        -- Picareta, martelo de ferreiro, faca de esfolar, varas de pesca: ferramentas, não equipamento de luta
+        if F[id] or (Eh(classe, "Weapon") and sub == 20) then return "reagente" end
+        return "equip"
+    end
+    if Eh(classe, "Consumable") then
+        if BO.ItemCru and BO.ItemCru[id] then return "reagente" end
+        return "consumivel"
+    end
+    if Eh(classe, "Projectile") then return "consumivel" end
+    if Eh(classe, "Reagent") then
+        -- classe "Reagent": Elemental Fire, Heart of the Wild... (material) ou Symbol of Kings, Ankh, Soul Shard (feitiço)
+        return material and "reagente" or "consumivel"
+    end
+    if F[id] or material or Eh(classe, "Tradegoods") or Eh(classe, "Recipe") or Eh(classe, "Gem")
+        or Eh(classe, "ItemEnhancement") or Eh(classe, "Profession")
+        or (Eh(classe, "Miscellaneous") and sub == 1) then
         return "reagente"
     end
-    -- Pedra de Regresso, saco de dormir, caixas e bolsinhas para abrir etc.
-    if info.hasLoot or (C_Item.GetItemSpell and C_Item.GetItemSpell(id)) then return "usavel" end
+    -- montarias e mascotes antes das entregas (troca de montaria antiga é missão repetível)
+    if Eh(classe, "Miscellaneous") and (sub == 2 or sub == 5) then return "usavel" end
+    if BO.ItemEntrega and BO.ItemEntrega[id] then return "entrega" end
+    if Eh(classe, "Key") then return "chave" end
+    -- Pedra de Regresso, saco de dormir, montarias e mascotes ainda não aprendidos, caixas e bolsinhas para abrir
+    if info.hasLoot or (BO.ItemAbrir and BO.ItemAbrir[id])
+        or (Eh(classe, "Miscellaneous") and (sub == 2 or sub == 5))
+        or (C_Item.GetItemSpell and C_Item.GetItemSpell(id)) then
+        return "usavel"
+    end
     return "outros"
 end
